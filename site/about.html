@@ -104,14 +104,15 @@
     <form id="callback-form" novalidate>
       <span class="eyebrow">Book a consultation</span>
       <h2 id="cb-title" style="margin-top:14px;font-size:clamp(28px,3vw,40px)">Let's talk about your plans.</h2>
-      <p class="small" style="margin-top:10px">Leave your details and we'll arrange a video or phone call to understand your goals and start curating your plan.</p>
+      <p class="small" style="margin-top:10px">Choose a date and time that suits you. We'll send a Google Meet invitation for your consultation; simply accept it to confirm.</p>
       <div class="form-grid" style="margin-top:22px">
         <div class="field"><label class="req" for="cb-name">Name</label><input id="cb-name" name="name" type="text" autocomplete="name" required><span class="err">Please enter your name.</span></div>
         <div class="field"><label class="req" for="cb-phone">Phone</label><input id="cb-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Please enter a phone number with country code.</span></div>
         <div class="field"><label class="req" for="cb-email">Email</label><input id="cb-email" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
         <div class="field"><label for="cb-company">Company</label><input id="cb-company" name="company" type="text" autocomplete="organization"></div>
-        <div class="field"><label for="cb-format">Consultation by</label><select id="cb-format" name="callFormat"><option>Video call</option><option>Phone call</option></select></div>
-        <div class="field"><label for="cb-time">Best time</label><select id="cb-time" name="bestTime"><option value="">Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+        <div class="field"><label class="req" for="cb-date">Preferred date</label><input id="cb-date" name="meetDate" type="date" required><span class="err">Please choose a date from today onwards.</span></div>
+        <div class="field"><label class="req" for="cb-slot">Preferred time</label><select id="cb-slot" name="meetTime" required><option value="">Choose a time</option><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option></select><span class="err">Please choose a time.</span></div>
+        <p class="small span" style="margin:-6px 0 0">Times are in your local time zone<span data-cb-tz></span>. Consultations take place on Google Meet.</p>
         <div class="field"><label for="cb-type">Looking for</label><select id="cb-type" name="interest"><option>Corporate incentive</option><option>Corporate hospitality</option><option>Private trip</option><option>Not sure yet</option></select></div>
         <div class="field"><label for="cb-size">Rough group size</label><select id="cb-size" name="groupSize"><option value="">Not sure yet</option><option>Under 10</option><option>10 to 15</option><option>16 to 30</option><option>31 to 50</option><option>51 to 100</option><option>100+</option></select></div>
         <div class="field span"><label for="cb-notes">Anything else</label><textarea id="cb-notes" name="notes" rows="2" placeholder="Dates, occasion, budget, what you have in mind"></textarea></div>
@@ -124,7 +125,7 @@
     <div id="callback-done" hidden tabindex="-1">
       <span class="eyebrow">Thank you</span>
       <h2 style="margin-top:14px;font-size:clamp(28px,3vw,40px)">We'll be in touch shortly.</h2>
-      <p class="small" style="margin-top:12px">Your reference is <strong id="cb-ref"></strong>. One of the team will be in touch<span id="cb-when"></span> to arrange your consultation.</p>
+      <p class="small" style="margin-top:12px">Your reference is <strong id="cb-ref"></strong>. We'll send a Google Meet invitation to your email for <strong id="cb-when"></strong>. Please accept the invitation to confirm your consultation.</p>
       <p style="margin-top:22px"><button class="btn btn-ghost" type="button" data-close>Close</button></p>
     </div>
   </div>
