@@ -4,10 +4,10 @@
    ========================================================================== */
 window.PERC_CONFIG = {
   // 1. Paste the Apps Script Web App URL here (ends in /exec). See SETUP.md step 4.
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzAJKRTyUjMhm8jniaRL5FUyNJd0vdCQqigpujJNo2_kSSZIlIfscg8voDEn6pjTQsBtA/exec",
 
   // Staff lead desk web app URL (the second, "User accessing" deployment). perc-one.com/team opens this.
-  ADMIN_URL: "",
+  ADMIN_URL: "https://script.google.com/a/macros/perc-one.com/s/AKfycbyPM3d2sIAkmT4dQrIseT9CoJYozSHShdI6sZFF1RlnQUbjjquBnMg-nt_iLK4qSkJi2Q/exec",
 
   // AI concierge chat bubble. Needs the Apps Script URL above and ANTHROPIC_API_KEY in the script settings (see SETUP.md).
   CONCIERGE_ENABLED: false,
