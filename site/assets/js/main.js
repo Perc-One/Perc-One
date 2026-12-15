@@ -268,10 +268,18 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
     if (location.hash === "#callback") openModal();
     cbForm.addEventListener("input", function (e) { var f = e.target.closest(".field"); if (f) f.classList.remove("invalid"); });
+    (function () {
+      var d = cbForm.querySelector("[name=meetDate]"); if (d) { var n = new Date(); d.min = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); }
+      var z = cbForm.querySelector("[data-cb-tz]"); try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (z && tz) z.textContent = " (" + tz.replace(/_/g, " ") + ")"; } catch (x) {}
+    })();
+    cbForm.addEventListener("change", function (e) { var f = e.target.closest(".field"); if (f) f.classList.remove("invalid"); });
     cbForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var ok = true;
-      var checks = { name: function (v) { return v.length > 1; }, phone: function (v) { return v.replace(/[^\d]/g, "").length >= 7; }, email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); } };
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      var checks = { name: function (v) { return v.length > 1; }, phone: function (v) { return v.replace(/[^\d]/g, "").length >= 7; }, email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
+        meetDate: function (v) { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false; var p = v.split("-"); return new Date(+p[0], p[1] - 1, +p[2]) >= today; },
+        meetTime: function (v) { return /^\d{2}:\d{2}$/.test(v); } };
       Object.keys(checks).forEach(function (k) { var inp = cbForm.querySelector("[name=" + k + "]"); var bad = !checks[k](inp.value.trim()); inp.closest(".field").classList.toggle("invalid", bad); if (bad) ok = false; });
       var priv = cbForm.querySelector("[name=privacy]"); var perr = cbForm.querySelector("[data-cb-err]");
       perr.classList.toggle("show", !priv.checked); if (!priv.checked) ok = false;
@@ -281,13 +289,21 @@
       var btn = cbForm.querySelector("button[type=submit]"); btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Sending';
       var data = {}; new FormData(cbForm).forEach(function (v, k) { data[k] = v; });
       data.type = "callback"; data.page = location.href; data.referrer = document.referrer;
-      data.notes = ["Consultation: " + (data.callFormat || "Video call"), data.interest ? "Looking for: " + data.interest : "", data.notes || ""].filter(Boolean).join("\n");
+      // Requested Google Meet slot, in the visitor's own time zone, plus the exact moment in UTC for the calendar invite
+      var dp = data.meetDate.split("-"), tp = data.meetTime.split(":");
+      var slot = new Date(+dp[0], dp[1] - 1, +dp[2], +tp[0], +tp[1]);
+      var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (x) {}
+      data.meetUtc = slot.toISOString();
+      data.timezone = tz;
+      data.callFormat = "Google Meet";
+      data.bestTime = slot.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + ", " + data.meetTime + (tz ? " (" + tz + ")" : "");
+      data.notes = ["Consultation: Google Meet", "Requested: " + data.bestTime, data.interest ? "Looking for: " + data.interest : "", data.notes || ""].filter(Boolean).join("\n");
       window.percSend(data)
         .then(function (res) {
           if (!res || !res.ok) throw new Error((res && res.error) || "failed");
           cbForm.hidden = true; cbDone.hidden = false;
           document.getElementById("cb-ref").textContent = res.reference || "";
-          document.getElementById("cb-when").textContent = data.bestTime ? " in the " + data.bestTime.toLowerCase() : "";
+          document.getElementById("cb-when").textContent = data.bestTime;
           cbDone.focus();
           window.percTrack("callback_submit");
         })
