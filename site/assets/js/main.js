@@ -81,6 +81,11 @@
     drawer.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setDrawer(false); }); });
   }
 
+  /* ---------- Clean address: show perc-one.com rather than perc-one.com/index.html ---------- */
+  if (/\/index\.html$/.test(location.pathname) && location.protocol.indexOf("http") === 0 && window.history && history.replaceState) {
+    try { history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash); } catch (e) {}
+  }
+
   /* ---------- Current page marker ---------- */
   var path = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".nav a, .drawer nav a").forEach(function (a) {
